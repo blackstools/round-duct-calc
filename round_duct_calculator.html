@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="metaThemeColor" content="#f3f5f8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="丸ダクト計算" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f52ba'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M12 38 L28 38 A14 14 0 0 0 38 34 L48 24' fill='none' stroke='%23ffffff' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M12 38 L28 38 A14 14 0 0 0 38 34 L48 24' fill='none' stroke='%2393c5fd' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='26' y1='31' x2='26' y2='45' stroke='%23ef4444' stroke-width='2.6' stroke-linecap='round'/%3E%3Ctext x='14' y='21' fill='%23ffffff' font-family='sans-serif' font-size='13' font-weight='800'%3E%CF%86%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230f52ba'/%3E%3Cstop offset='100%25' stop-color='%231e3a8a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M12 38 L28 38 A14 14 0 0 0 38 34 L48 24' fill='none' stroke='%23ffffff' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M12 38 L28 38 A14 14 0 0 0 38 34 L48 24' fill='none' stroke='%2393c5fd' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='26' y1='31' x2='26' y2='45' stroke='%23ef4444' stroke-width='2.6' stroke-linecap='round'/%3E%3Ctext x='14' y='21' fill='%23ffffff' font-family='sans-serif' font-size='13' font-weight='800'%3E%CF%86%3C/text%3E%3C/svg%3E" />
   <title>丸ダクト 切り出し計算ツール</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
@@ -1748,203 +1755,235 @@
     body.theme-neon .label-3d.elbow90 { color: #fde047; border-color: #facc15; }
 
     /* =========================================================
-       THEME 2: ヒョウ柄 (Haute Couture Champagne Gold & Leopard Luxe)
+       THEME 2: 屋外 (Outdoor High-Contrast — 直射日光・高視認)
        ========================================================= */
-    body.theme-leopard {
-      --bg: #a97436;
-      --card: rgba(22, 15, 10, 0.90);
-      --text: #fff7e6;
-      --muted: #d6ba8a;
-      --border: rgba(226, 181, 95, 0.52);
-      --accent: #e4b450;
-      --accent-hover: #f5cc72;
-      --accent-soft: rgba(228, 180, 80, 0.22);
-      --result-bg: rgba(34, 23, 13, 0.95);
-      --chip-bg: rgba(44, 30, 18, 0.92);
-      --chip-hover: rgba(64, 44, 24, 0.96);
-      --danger-bg: rgba(62, 16, 18, 0.92);
-      --danger-border: rgba(248, 113, 113, 0.72);
+    body.theme-outdoor {
+      --bg: #edf1f5;
+      --card: #ffffff;
+      --text: #090d16;
+      --muted: #334155;
+      --border: #94a3b8;
+      --accent: #d9480f;
+      --accent-hover: #b83a08;
+      --accent-soft: #fff1e6;
+      --result-bg: #fff7ed;
+      --chip-bg: #f1f5f9;
+      --chip-hover: #e2e8f0;
+      --danger-bg: #fef2f2;
+      --danger-border: #dc2626;
+      --danger-text: #b91c1c;
+      --svg-bg: #ffffff;
+      --svg-duct: #d9480f;
+      --svg-elbow: #9a3412;
+      --svg-guide: #475569;
+      --shadow: 0 2px 8px rgba(9, 13, 22, 0.10);
+      background-color: #edf1f5;
+    }
+
+    body.theme-outdoor .header h1 {
+      color: #090d16;
+      letter-spacing: 0.01em;
+    }
+
+    body.theme-outdoor .theme-switcher {
+      background: #ffffff;
+      border: 1.5px solid #64748b;
+    }
+
+    body.theme-outdoor .theme-pill {
+      color: #334155;
+    }
+
+    body.theme-outdoor .theme-pill.active {
+      background: #d9480f;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(217, 72, 15, 0.34);
+    }
+
+    body.theme-outdoor .card {
+      border: 1.5px solid #94a3b8;
+      box-shadow: 0 2px 10px rgba(9, 13, 22, 0.08);
+    }
+
+    body.theme-outdoor .result-box,
+    body.theme-outdoor .result-card {
+      background: #fff7ed;
+      border: 2px solid #d9480f;
+      box-shadow: 0 3px 10px rgba(217, 72, 15, 0.14);
+    }
+
+    body.theme-outdoor .result-value-row {
+      background: #ffffff;
+      border: 1.5px solid #fdba74;
+    }
+
+    body.theme-outdoor .result-value {
+      color: #090d16;
+    }
+
+    body.theme-outdoor .result-value.is-negative,
+    body.theme-outdoor .result-meter.is-negative,
+    body.theme-outdoor .modal-preview .val.is-negative,
+    body.theme-outdoor .history-title-row strong.is-negative {
+      color: #b91c1c;
+    }
+
+    body.theme-outdoor .count-btn,
+    body.theme-outdoor .btn {
+      border-width: 1.5px;
+      color: #090d16;
+    }
+
+    body.theme-outdoor .count-btn.active,
+    body.theme-outdoor .chip.active,
+    body.theme-outdoor .btn-primary,
+    body.theme-outdoor .seg-btn.active,
+    body.theme-outdoor .tab-btn.active {
+      background: #d9480f;
+      border-color: #9a3412;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(217, 72, 15, 0.28);
+    }
+
+    body.theme-outdoor .input-wrap {
+      background: #ffffff;
+      border: 1.5px solid #64748b;
+    }
+
+    body.theme-outdoor .input-wrap:focus-within {
+      border-color: #d9480f;
+      box-shadow: 0 0 0 3px rgba(217, 72, 15, 0.22);
+    }
+
+    body.theme-outdoor .label-3d {
+      background: rgba(255, 255, 255, 0.98);
+      color: #090d16;
+      border-width: 1.5px;
+    }
+
+    body.theme-outdoor .label-3d.primary {
+      background: #d9480f;
+      color: #ffffff;
+      border-color: #9a3412;
+    }
+
+    body.theme-outdoor .label-3d.danger {
+      background: #b91c1c;
+      color: #ffffff;
+      border-color: #7f1d1d;
+    }
+
+    body.theme-outdoor .stage-3d-preset {
+      background: rgba(255, 255, 255, 0.96);
+      color: #090d16;
+      border-color: #64748b;
+    }
+
+    /* =========================================================
+       THEME 3: ダーク (Pro Dark Slate — 暗所・機械室向け正統派暗色)
+       ========================================================= */
+    body.theme-dark {
+      --bg: #0c1118;
+      --card: #151d29;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #2c3a4f;
+      --accent: #4c8dff;
+      --accent-hover: #6aa1ff;
+      --accent-soft: #1a2d4a;
+      --result-bg: #111c2d;
+      --chip-bg: #1d2838;
+      --chip-hover: #28364b;
+      --danger-bg: #2e1418;
+      --danger-border: #991b1b;
       --danger-text: #fca5a5;
-      --svg-bg: #17100a;
-      --svg-duct: #f0c25e;
-      --svg-elbow: #ffdf8e;
-      --svg-guide: #9e8258;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 229, 168, 0.22);
-      background-color: #b57f3d;
-      background-image:
-        radial-gradient(ellipse at 50% 0%, rgba(255, 224, 150, 0.22), transparent 60%),
-        linear-gradient(180deg, rgba(18, 11, 5, 0.22), rgba(12, 7, 3, 0.42)),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Crect width='140' height='140' fill='%23c48e47'/%3E%3Cg opacity='0.94'%3E%3Cpath d='M18,22 C12,13 24,6 34,11 C43,15 44,29 35,35 C27,40 14,34 18,22 Z' fill='%231b1109'/%3E%3Cellipse cx='28' cy='23' rx='7' ry='5.5' transform='rotate(-15 28 23)' fill='%238c541f'/%3E%3Cpath d='M84,18 C79,8 95,4 106,12 C115,19 112,33 101,37 C91,41 80,32 84,18 Z' fill='%231b1109'/%3E%3Cellipse cx='96' cy='22' rx='8' ry='6' transform='rotate(18 96 22)' fill='%23945a22'/%3E%3Cpath d='M52,58 C46,48 61,42 72,49 C82,56 79,71 68,75 C57,79 47,70 52,58 Z' fill='%231b1109'/%3E%3Cellipse cx='64' cy='61' rx='8' ry='6' transform='rotate(-10 64 61)' fill='%238a521d'/%3E%3Cpath d='M116,66 C110,57 123,51 132,57 C139,62 138,76 128,80 C119,83 111,76 116,66 Z' fill='%231b1109'/%3E%3Cellipse cx='125' cy='68' rx='6.5' ry='5' fill='%238f5620'/%3E%3Cpath d='M12,86 C7,76 21,71 31,78 C40,84 37,99 26,102 C16,105 8,96 12,86 Z' fill='%231b1109'/%3E%3Cellipse cx='23' cy='89' rx='7.5' ry='5.5' transform='rotate(12 23 89)' fill='%238e551f'/%3E%3Cpath d='M86,102 C80,92 95,86 106,93 C116,100 113,115 101,119 C91,122 81,113 86,102 Z' fill='%231b1109'/%3E%3Cellipse cx='98' cy='105' rx='8' ry='6' transform='rotate(-18 98 105)' fill='%23935921'/%3E%3Cpath d='M44,118 C40,110 52,106 60,112 C67,117 65,128 56,131 C48,133 41,126 44,118 Z' fill='%231b1109'/%3E%3Cellipse cx='54' cy='120' rx='6' ry='4.5' fill='%2388501c'/%3E%3Ccircle cx='58' cy='24' r='4.2' fill='%231b1109'/%3E%3Ccircle cx='126' cy='26' r='3.6' fill='%231b1109'/%3E%3Ccircle cx='16' cy='54' r='4.0' fill='%231b1109'/%3E%3Ccircle cx='92' cy='64' r='4.4' fill='%231b1109'/%3E%3Ccircle cx='54' cy='92' r='3.5' fill='%231b1109'/%3E%3Ccircle cx='124' cy='116' r='4.2' fill='%231b1109'/%3E%3Ccircle cx='16' cy='126' r='3.8' fill='%231b1109'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 100% 100%, 100% 100%, 140px 140px;
-      background-attachment: fixed;
+      --svg-bg: #0f1722;
+      --svg-duct: #60a5fa;
+      --svg-elbow: #93c5fd;
+      --svg-guide: #64748b;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.38);
+      background-color: #0c1118;
     }
 
-    body.theme-leopard .header h1 {
-      background: linear-gradient(180deg, #fff5d6 0%, #f0c25e 52%, #b98224 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+    body.theme-dark .theme-switcher {
+      background: #151d29;
+      border-color: #33435c;
     }
 
-    body.theme-leopard .theme-switcher {
-      background: rgba(18, 12, 7, 0.90);
-      border-color: rgba(226, 181, 95, 0.60);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 229, 168, 0.25);
-      backdrop-filter: blur(8px);
+    body.theme-dark .theme-pill.active {
+      background: #3b82f6;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.36);
     }
 
-    body.theme-leopard .theme-pill.active {
-      background: linear-gradient(135deg, #fbe29b 0%, #d89f38 60%, #a97319 100%);
-      color: #1c1208;
-      box-shadow: 0 2px 10px rgba(228, 180, 80, 0.45);
+    body.theme-dark .card {
+      border-color: #2c3a4f;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
 
-    body.theme-leopard .card {
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(226, 181, 95, 0.52);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 229, 168, 0.24);
+    body.theme-dark .result-box,
+    body.theme-dark .result-card {
+      background: #111c2d;
+      border-color: #314b72;
     }
 
-    body.theme-leopard .result-box,
-    body.theme-leopard .result-card {
-      background: linear-gradient(135deg, rgba(38, 25, 13, 0.96) 0%, rgba(20, 13, 7, 0.96) 100%);
-      border-color: rgba(240, 194, 94, 0.72);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 232, 174, 0.30);
+    body.theme-dark .result-value-row {
+      background: #0d1522;
+      border-color: #2c3a4f;
     }
 
-    body.theme-leopard .result-value {
-      color: #ffe08a;
-      text-shadow: 0 2px 12px rgba(228, 180, 80, 0.42);
+    body.theme-dark .result-value {
+      color: #93c5fd;
     }
 
-    body.theme-leopard .result-value.is-negative,
-    body.theme-leopard .result-meter.is-negative,
-    body.theme-leopard .modal-preview .val.is-negative,
-    body.theme-leopard .history-title-row strong.is-negative {
+    body.theme-dark .result-value.is-negative,
+    body.theme-dark .result-meter.is-negative,
+    body.theme-dark .modal-preview .val.is-negative,
+    body.theme-dark .history-title-row strong.is-negative {
       color: #fca5a5;
     }
 
-    body.theme-leopard .count-btn.active,
-    body.theme-leopard .chip.active,
-    body.theme-leopard .btn-primary,
-    body.theme-leopard .seg-btn.active,
-    body.theme-leopard .tab-btn.active {
-      background: linear-gradient(135deg, #fbe29b 0%, #d49b35 55%, #aa741a 100%);
-      border-color: #ffe8a3;
-      color: #1c1208;
-      box-shadow: 0 3px 12px rgba(228, 180, 80, 0.35);
+    body.theme-dark .count-btn.active,
+    body.theme-dark .chip.active,
+    body.theme-dark .btn-primary,
+    body.theme-dark .seg-btn.active,
+    body.theme-dark .tab-btn.active {
+      background: #2563eb;
+      border-color: #60a5fa;
+      color: #ffffff;
     }
 
-    body.theme-leopard .input-wrap {
-      background: rgba(14, 9, 5, 0.85);
-      border-color: rgba(226, 181, 95, 0.42);
+    body.theme-dark .input-wrap {
+      background: #0d1420;
+      border-color: #33435c;
     }
 
-    body.theme-leopard .input-wrap:focus-within {
-      border-color: #f3c869;
-      box-shadow: 0 0 0 3px rgba(228, 180, 80, 0.25);
+    body.theme-dark .input-wrap:focus-within {
+      border-color: #4c8dff;
+      box-shadow: 0 0 0 3px rgba(76, 141, 255, 0.24);
     }
 
-    body.theme-leopard .label-3d {
-      background: rgba(24, 16, 10, 0.94);
+    body.theme-dark .label-3d {
+      background: rgba(15, 23, 36, 0.95);
+      color: #f1f5f9;
+      border-color: #3b4d68;
     }
-    body.theme-leopard .label-3d.primary {
-      background: linear-gradient(135deg, #f0c25e, #b98020);
-      color: #1a1007;
-      border-color: #ffe59e;
+
+    body.theme-dark .label-3d.primary {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #60a5fa;
     }
-    body.theme-leopard .label-3d.danger {
+
+    body.theme-dark .label-3d.danger {
       background: #dc2626;
+      color: #ffffff;
       border-color: #f87171;
     }
-    body.theme-leopard .label-3d.dim-w { color: #5eead4; border-color: #14b8a6; }
-    body.theme-leopard .label-3d.dim-h { color: #d8b4fe; border-color: #a855f7; }
-    body.theme-leopard .label-3d.elbow90 { color: #fde047; border-color: #eab308; }
 
-    /* =========================================================
-       THEME 3: 木目調 (Bespoke Walnut & Brushed Brass Craft)
-       ========================================================= */
-    body.theme-wood {
-      --bg: #6b4226;
-      --card: rgba(252, 247, 238, 0.94);
-      --text: #2c1a0e;
-      --muted: #6f523a;
-      --border: #c9a780;
-      --accent: #8f4f18;
-      --accent-hover: #713c0e;
-      --accent-soft: rgba(143, 79, 24, 0.16);
-      --result-bg: #faf0dc;
-      --chip-bg: #f3e6cf;
-      --chip-hover: #e7d4b3;
-      --danger-bg: #fff1f0;
-      --danger-border: #e5989b;
-      --danger-text: #a4161a;
-      --svg-bg: #fcf8f0;
-      --svg-duct: #8f4f18;
-      --svg-elbow: #5e310d;
-      --svg-guide: #9a7d62;
-      --shadow: 0 8px 24px rgba(34, 17, 6, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      background-color: #6b4226;
-      background-image:
-        linear-gradient(180deg, rgba(255, 236, 204, 0.10), rgba(28, 13, 4, 0.28)),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%236c4223'/%3E%3Cstop offset='25%25' stop-color='%23815330'/%3E%3Cstop offset='50%25' stop-color='%23653d1f'/%3E%3Cstop offset='78%25' stop-color='%238a5b35'/%3E%3Cstop offset='100%25' stop-color='%236c4223'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='240' height='240' fill='url(%23w)'/%3E%3Cg fill='none' stroke-linecap='round' opacity='0.34'%3E%3Cpath d='M0,18 Q60,12 120,20 T240,18' stroke='%233b1f0d' stroke-width='2.2'/%3E%3Cpath d='M0,38 Q75,44 145,35 T240,38' stroke='%23a67448' stroke-width='1.5'/%3E%3Cpath d='M0,58 Q55,50 115,61 T240,58' stroke='%233e210e' stroke-width='2.6'/%3E%3Cpath d='M0,82 Q80,90 160,78 T240,82' stroke='%23472611' stroke-width='1.8'/%3E%3Cpath d='M0,104 Q60,96 125,108 T240,104' stroke='%23b58252' stroke-width='1.4'/%3E%3Cpath d='M0,126 Q70,136 140,122 T240,126' stroke='%23391e0c' stroke-width='2.8'/%3E%3Cpath d='M0,152 Q50,144 120,156 T240,152' stroke='%234c2912' stroke-width='1.8'/%3E%3Cpath d='M0,174 Q85,182 155,170 T240,174' stroke='%23ad794c' stroke-width='1.5'/%3E%3Cpath d='M0,196 Q60,188 130,200 T240,196' stroke='%233d200d' stroke-width='2.4'/%3E%3Cpath d='M0,222 Q75,228 150,218 T240,222' stroke='%234b2812' stroke-width='2.0'/%3E%3C/g%3E%3Cg fill='none' stroke='%23361c0b' opacity='0.22'%3E%3Cellipse cx='120' cy='126' rx='36' ry='9' stroke-width='1.4'/%3E%3Cellipse cx='120' cy='126' rx='20' ry='4.5' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 100% 100%, 240px 240px;
-      background-attachment: fixed;
-    }
-
-    body.theme-wood .header h1 {
-      color: #fff6e6;
-      text-shadow: 0 2px 6px rgba(32, 15, 4, 0.72);
-    }
-
-    body.theme-wood .theme-switcher {
-      background: rgba(252, 246, 236, 0.94);
-      border-color: #c59b6d;
-      box-shadow: 0 4px 14px rgba(32, 15, 4, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-
-    body.theme-wood .theme-pill.active {
-      background: linear-gradient(135deg, #a86222 0%, #743d0e 100%);
-      color: #fffaf0;
-      box-shadow: 0 2px 8px rgba(96, 48, 12, 0.38);
-    }
-
-    body.theme-wood .card {
-      border: 1px solid #c9a780;
-      box-shadow: 0 8px 24px rgba(34, 17, 6, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-
-    body.theme-wood .result-box,
-    body.theme-wood .result-card {
-      background: linear-gradient(135deg, #fffaf0 0%, #f5e5c8 100%);
-      border: 1px solid #c58f48;
-      box-shadow: 0 4px 14px rgba(105, 58, 16, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-
-    body.theme-wood .result-value {
-      color: #6b360b;
-    }
-
-    body.theme-wood .count-btn.active,
-    body.theme-wood .chip.active,
-    body.theme-wood .btn-primary,
-    body.theme-wood .seg-btn.active,
-    body.theme-wood .tab-btn.active {
-      background: linear-gradient(135deg, #a86222 0%, #743d0e 100%);
-      border-color: #743d0e;
-      color: #fffaf0;
-      box-shadow: 0 2px 8px rgba(100, 50, 12, 0.30);
-    }
-
-    body.theme-wood .input-wrap {
-      background: #fffdf9;
-      border-color: #cbb08f;
-    }
-
-    body.theme-wood .input-wrap:focus-within {
-      border-color: #8f4f18;
-      box-shadow: 0 0 0 3px rgba(143, 79, 24, 0.18);
-    }
+    body.theme-dark .label-3d.dim-w { color: #34d399; border-color: #10b981; }
+    body.theme-dark .label-3d.dim-h { color: #c084fc; border-color: #a855f7; }
+    body.theme-dark .label-3d.elbow90 { color: #fde047; border-color: #eab308; }
 
     /* === 数値入力・数値表示枠のワイド化 === */
     .label-sub {
@@ -2091,15 +2130,22 @@
       touch-action: manipulation;
     }
     body.theme-neon .stage-3d-preset,
+    body.theme-dark .stage-3d-preset,
     body.dark .stage-3d-preset {
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.82);
       color: #f1f5f9;
-      border-color: rgba(148, 163, 184, 0.35);
+      border-color: rgba(148, 163, 184, 0.38);
     }
-    .stage-3d-preset.active {
+    .stage-3d-preset.active,
+    body.theme-outdoor .stage-3d-preset.active,
+    body.theme-dark .stage-3d-preset.active,
+    body.theme-neon .stage-3d-preset.active {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
+    }
+    body.theme-neon .stage-3d-preset.active {
+      color: #050714;
     }
 
   </style>
@@ -2110,9 +2156,9 @@
       <h1>丸ダクト 切り出し計算ツール</h1>
       <div class="theme-switcher" id="themeSwitcher" role="group" aria-label="UIテーマ切替">
         <button type="button" class="theme-pill active" data-theme="standard">標準</button>
+        <button type="button" class="theme-pill" data-theme="outdoor">屋外</button>
+        <button type="button" class="theme-pill" data-theme="dark">ダーク</button>
         <button type="button" class="theme-pill" data-theme="neon">ネオン</button>
-        <button type="button" class="theme-pill" data-theme="leopard">ヒョウ柄</button>
-        <button type="button" class="theme-pill" data-theme="wood">木目調</button>
       </div>
     </div>
 
@@ -2391,6 +2437,7 @@
         <div class="fukagawa-size-bar is-visible" id="kurimotoSizeBar" aria-label="JIS共通標準 継手サイズ変更パネル">
           <div class="fukagawa-size-head">
             <div class="fukagawa-size-title">JIS共通標準 継手 サイズ指定・寸法確認</div>
+            <button type="button" class="btn btn-sm" id="applyKurimotoDiaBtn">この口径を計算ツールへ反映</button>
           </div>
           <div class="fukagawa-size-grid">
             <div class="fukagawa-size-ctrl">
@@ -2757,6 +2804,7 @@
     const KURIMOTO_SIZES = [75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350, 400, 450, 500];
     let kurimotoD1 = 150;
     let kurimotoD2 = 100;
+    let lastSyncedCalcDia = null;
     let historyItems = [];
     let toastTimer = null;
 
@@ -2890,22 +2938,30 @@
     }
 
     let currentTheme = "standard";
+    const THEME_META_COLORS = {
+      standard: "#f3f5f8",
+      outdoor: "#edf1f5",
+      dark: "#0c1118",
+      neon: "#050714"
+    };
 
     function isDarkTheme() {
       return (
         document.body.classList.contains("dark") ||
-        document.body.classList.contains("theme-neon") ||
-        document.body.classList.contains("theme-leopard")
+        document.body.classList.contains("theme-dark") ||
+        document.body.classList.contains("theme-neon")
       );
     }
 
     function applyTheme(themeName, shouldRedraw = true) {
-      const valid = ["standard", "neon", "leopard", "wood"].includes(themeName) ? themeName : "standard";
+      const valid = ["standard", "outdoor", "dark", "neon"].includes(themeName) ? themeName : "standard";
       currentTheme = valid;
-      document.body.classList.remove("dark", "theme-neon", "theme-leopard", "theme-wood");
-      if (valid === "neon") document.body.classList.add("theme-neon");
-      else if (valid === "leopard") document.body.classList.add("theme-leopard");
-      else if (valid === "wood") document.body.classList.add("theme-wood");
+      document.body.classList.remove("dark", "theme-outdoor", "theme-dark", "theme-neon");
+      if (valid === "outdoor") document.body.classList.add("theme-outdoor");
+      else if (valid === "dark") document.body.classList.add("theme-dark");
+      else if (valid === "neon") document.body.classList.add("theme-neon");
+      const metaTheme = document.getElementById("metaThemeColor");
+      if (metaTheme) metaTheme.setAttribute("content", THEME_META_COLORS[valid] || "#f3f5f8");
       if (els.themeSwitcher) {
         els.themeSwitcher.querySelectorAll(".theme-pill").forEach((btn) => {
           btn.classList.toggle("active", btn.dataset.theme === valid);
@@ -2951,10 +3007,12 @@
         if (data.diagramView === "2d" || data.diagramView === "3d") {
           diagramView = data.diagramView;
         }
-        if (typeof data.theme === "string" && ["standard", "neon", "leopard", "wood"].includes(data.theme)) {
+        if (typeof data.theme === "string" && ["standard", "outdoor", "dark", "neon"].includes(data.theme)) {
           applyTheme(data.theme, false);
         } else if (data.dark === true) {
-          applyTheme("neon", false);
+          applyTheme("dark", false);
+        } else {
+          applyTheme("standard", false);
         }
         if (Array.isArray(data.historyItems)) {
           historyItems = data.historyItems
@@ -2995,7 +3053,42 @@
       return list;
     }
 
-    // 接続口(0,0)から左(-x)方向へ曲がる半透明エルボSVG部品
+    // v1.8: メイン2D図用の亜鉛メッキ金属・スパイラルハゼ線・赤ビードSVG定義
+    function build2DDefs() {
+      return `
+        <defs>
+          <linearGradient id="d2MetalV" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#64748b" />
+            <stop offset="18%" stop-color="#cbd5e1" />
+            <stop offset="34%" stop-color="#f8fafc" />
+            <stop offset="54%" stop-color="#cbd5e1" />
+            <stop offset="82%" stop-color="#64748b" />
+            <stop offset="100%" stop-color="#475569" />
+          </linearGradient>
+          <linearGradient id="d2BeadRedV" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#7f1d1d" />
+            <stop offset="30%" stop-color="#f87171" />
+            <stop offset="58%" stop-color="#dc2626" />
+            <stop offset="100%" stop-color="#991b1b" />
+          </linearGradient>
+          <pattern id="d2SpiralRib" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+            <line x1="0" y1="0" x2="0" y2="14" stroke="#334155" stroke-width="1.1" stroke-opacity="0.26" />
+            <line x1="1.2" y1="0" x2="1.2" y2="14" stroke="#ffffff" stroke-width="0.8" stroke-opacity="0.45" />
+          </pattern>
+          <filter id="d2BadgeShadow" x="-15%" y="-25%" width="130%" height="160%">
+            <feDropShadow dx="0" dy="1.5" stdDeviation="1.8" flood-color="#0f172a" flood-opacity="0.16" />
+          </filter>
+          <marker id="d2Arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 7 4 L 0 7 Z" fill="var(--accent)" />
+          </marker>
+          <marker id="d2ArrNeg" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 7 4 L 0 7 Z" fill="var(--danger-text)" />
+          </marker>
+        </defs>
+      `;
+    }
+
+    // 接続口(0,0)から左(-x)方向へ曲がる半透明エルボSVG部品（赤ビード付き）
     function buildElbowPart(type, x, y, rotDeg, mirrorY) {
       const sy = mirrorY ? -1 : 1;
       const transform = `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${rotDeg.toFixed(1)}) scale(1, ${sy})`;
@@ -3004,11 +3097,12 @@
         return `
           <g transform="${transform}">
             <path d="M 0,0 A 32,32 0 0 0 -32,32" fill="none" stroke="var(--svg-elbow)" stroke-width="26" stroke-opacity="0.24" stroke-linecap="butt" />
-            <path d="M 0,-13 A 45,45 0 0 0 -45,32" fill="none" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="4 3" stroke-opacity="0.88" />
-            <path d="M 0,13 A 19,19 0 0 0 -19,32" fill="none" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="4 3" stroke-opacity="0.88" />
-            <line x1="0" y1="-13" x2="0" y2="13" stroke="var(--svg-elbow)" stroke-width="2" stroke-opacity="0.9" />
-            <line x1="-45" y1="32" x2="-19" y2="32" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="3 2" stroke-opacity="0.85" />
+            <path d="M -2,-6 A 38,38 0 0 0 -38,30" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-opacity="0.42" stroke-linecap="round" />
+            <path d="M 0,-13 A 45,45 0 0 0 -45,32" fill="none" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="4 3" stroke-opacity="0.9" />
+            <path d="M 0,13 A 19,19 0 0 0 -19,32" fill="none" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="4 3" stroke-opacity="0.9" />
+            <line x1="-45" y1="32" x2="-19" y2="32" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="3 2" stroke-opacity="0.88" />
             <path d="M 0,0 A 32,32 0 0 0 -32,32" fill="none" stroke="var(--svg-elbow)" stroke-width="1.1" stroke-dasharray="2 3" stroke-opacity="0.6" />
+            <rect x="-2.2" y="-14.5" width="4.4" height="29" rx="1.6" fill="url(#d2BeadRedV)" stroke="#7f1d1d" stroke-width="0.6" />
           </g>
         `;
       }
@@ -3017,11 +3111,12 @@
       return `
         <g transform="${transform}">
           <path d="M 0,0 A 42,42 0 0 0 -29.7,12.3" fill="none" stroke="var(--svg-elbow)" stroke-width="26" stroke-opacity="0.24" stroke-linecap="butt" />
-          <path d="M 0,-13 A 55,55 0 0 0 -38.9,3.1" fill="none" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="4 3" stroke-opacity="0.88" />
-          <path d="M 0,13 A 29,29 0 0 0 -20.5,21.5" fill="none" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="4 3" stroke-opacity="0.88" />
-          <line x1="0" y1="-13" x2="0" y2="13" stroke="var(--svg-elbow)" stroke-width="2" stroke-opacity="0.9" />
-          <line x1="-38.9" y1="3.1" x2="-20.5" y2="21.5" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="3 2" stroke-opacity="0.85" />
+          <path d="M -2,-6 A 48,48 0 0 0 -34.2,7.8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-opacity="0.42" stroke-linecap="round" />
+          <path d="M 0,-13 A 55,55 0 0 0 -38.9,3.1" fill="none" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="4 3" stroke-opacity="0.9" />
+          <path d="M 0,13 A 29,29 0 0 0 -20.5,21.5" fill="none" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="4 3" stroke-opacity="0.9" />
+          <line x1="-38.9" y1="3.1" x2="-20.5" y2="21.5" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="3 2" stroke-opacity="0.88" />
           <path d="M 0,0 A 42,42 0 0 0 -29.7,12.3" fill="none" stroke="var(--svg-elbow)" stroke-width="1.1" stroke-dasharray="2 3" stroke-opacity="0.6" />
+          <rect x="-2.2" y="-14.5" width="4.4" height="29" rx="1.6" fill="url(#d2BeadRedV)" stroke="#7f1d1d" stroke-width="0.6" />
         </g>
       `;
     }
@@ -3267,7 +3362,8 @@
       dragging: false,
       lastX: 0,
       lastY: 0,
-      lastResult: null
+      lastResult: null,
+      camAnimRaf: null
     };
 
     function initThree3D() {
@@ -3361,8 +3457,50 @@
           return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         };
 
+        const cancelCamAnim = () => {
+          if (threeState.camAnimRaf) {
+            cancelAnimationFrame(threeState.camAnimRaf);
+            threeState.camAnimRaf = null;
+          }
+        };
+
+        const setCamPresetActive = (name) => {
+          document.querySelectorAll("#camPresets3d .stage-3d-preset").forEach((b) => {
+            b.classList.toggle("active", Boolean(name) && b.getAttribute("data-preset") === name);
+          });
+        };
+
+        const animateThreeCameraTo = (targetYaw, targetPitch, targetDist, durationMs = 240) => {
+          cancelCamAnim();
+          const startYaw = threeState.yaw;
+          const startPitch = threeState.pitch;
+          const startDist = threeState.dist;
+          let deltaYaw = targetYaw - startYaw;
+          while (deltaYaw > Math.PI) deltaYaw -= Math.PI * 2;
+          while (deltaYaw < -Math.PI) deltaYaw += Math.PI * 2;
+          const deltaPitch = targetPitch - startPitch;
+          const deltaDist = targetDist - startDist;
+          const startTime = performance.now();
+
+          const step = (now) => {
+            const t = Math.min(1, (now - startTime) / durationMs);
+            const ease = 1 - Math.pow(1 - t, 3);
+            threeState.yaw = startYaw + deltaYaw * ease;
+            threeState.pitch = startPitch + deltaPitch * ease;
+            threeState.dist = startDist + deltaDist * ease;
+            renderThreeFrame();
+            if (t < 1) {
+              threeState.camAnimRaf = requestAnimationFrame(step);
+            } else {
+              threeState.camAnimRaf = null;
+            }
+          };
+          threeState.camAnimRaf = requestAnimationFrame(step);
+        };
+
         els.stage3d.addEventListener("pointerdown", (e) => {
           if (e.target.closest("button")) return;
+          cancelCamAnim();
           try { els.stage3d.setPointerCapture(e.pointerId); } catch {}
           activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
           if (activePointers.size === 1) {
@@ -3397,9 +3535,12 @@
           const dy = e.clientY - threeState.lastY;
           threeState.lastX = e.clientX;
           threeState.lastY = e.clientY;
+          if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+            setCamPresetActive(null);
+          }
           threeState.userRotated = true;
           threeState.yaw -= dx * 0.008;
-          threeState.pitch = Math.max(0.08, Math.min(1.25, threeState.pitch + dy * 0.008));
+          threeState.pitch = Math.max(0.02, Math.min(1.48, threeState.pitch + dy * 0.008));
           renderThreeFrame();
         });
 
@@ -3420,6 +3561,7 @@
 
         els.stage3d.addEventListener("wheel", (e) => {
           e.preventDefault();
+          cancelCamAnim();
           threeState.userRotated = true;
           const factor = 1 + Math.max(-0.25, Math.min(0.25, e.deltaY * 0.0012));
           threeState.dist = Math.max(3.2, Math.min(18.0, threeState.dist * factor));
@@ -3432,31 +3574,21 @@
           side:  { yaw:  Math.PI / 2, pitch: 0.02 },
           top:   { yaw:  0.00, pitch: 1.48 }
         };
-        const setCamPresetActive = (name) => {
-          document.querySelectorAll("#camPresets3d .stage-3d-preset").forEach((b) => {
-            b.classList.toggle("active", b.getAttribute("data-preset") === name);
-          });
-        };
         document.querySelectorAll("#camPresets3d .stage-3d-preset").forEach((btn) => {
           btn.addEventListener("click", () => {
             const key = btn.getAttribute("data-preset") || "iso";
             const p = camPresetMap[key] || camPresetMap.iso;
             threeState.userRotated = key !== "iso";
-            threeState.yaw = p.yaw;
-            threeState.pitch = p.pitch;
-            if (key === "iso") threeState.dist = threeState.defaultDist || 7.2;
+            const nextDist = key === "iso" ? (threeState.defaultDist || 7.2) : threeState.dist;
             setCamPresetActive(key);
-            renderThreeFrame();
+            animateThreeCameraTo(p.yaw, p.pitch, nextDist);
           });
         });
 
         els.resetCam3dBtn.addEventListener("click", () => {
           threeState.userRotated = false;
-          threeState.yaw = -0.24;
-          threeState.pitch = 0.38;
-          threeState.dist = threeState.defaultDist || 7.2;
           setCamPresetActive("iso");
-          renderThreeFrame();
+          animateThreeCameraTo(-0.24, 0.38, threeState.defaultDist || 7.2);
         });
 
         window.addEventListener("resize", () => {
@@ -4467,6 +4599,10 @@
       els.stage3d.classList.remove("active");
       if (els.stage2d) els.stage2d.style.display = "block";
 
+      const defs2d = build2DDefs();
+      const dimStroke = r.isNegative ? "var(--danger-text)" : "var(--accent)";
+      const dimMarker = r.isNegative ? "url(#d2ArrNeg)" : "url(#d2Arr)";
+
       if (r.isEmptyInput) {
         const leftSvg = leftElbow ? buildElbowPart(leftElbow, 150, 118, 0, false) : "";
         const rightSvg = rightElbow ? buildElbowPart(rightElbow, 410, 118, 180, false) : "";
@@ -4477,14 +4613,17 @@
           ? `<text x="445" y="74" text-anchor="middle" fill="var(--svg-elbow)" font-size="11" font-weight="700">${rightElbow}°エルボ</text>`
           : "";
         svg.innerHTML = `
+          ${defs2d}
+          <rect x="150" y="105" width="260" height="26" rx="2" fill="url(#d2MetalV)" fill-opacity="0.45" stroke="var(--svg-duct)" stroke-width="1.8" stroke-dasharray="6 4" />
+          <rect x="150" y="105" width="260" height="26" rx="2" fill="url(#d2SpiralRib)" opacity="0.55" />
           ${leftSvg}
           ${rightSvg}
-          <rect x="150" y="105" width="260" height="26" rx="2" fill="var(--accent-soft)" stroke="var(--svg-duct)" stroke-width="2" stroke-dasharray="6 4" />
           ${leftLbl}
           ${rightLbl}
           <text x="280" y="46" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="700">幅（W）・高さ（H）を入力すると寸法を表示</text>
-          <text x="280" y="122" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="600">直管（切り出し）</text>
-          <text x="280" y="212" text-anchor="middle" fill="var(--muted)" font-size="11">φ${fmt(r.dia, 0)} ｜ ${elbowSummary}（半透明＝使用継ぎ手）</text>
+          <rect x="220" y="108" width="120" height="20" rx="10" fill="var(--card)" fill-opacity="0.88" stroke="var(--border)" stroke-width="0.9" />
+          <text x="280" y="122" text-anchor="middle" fill="var(--muted)" font-size="11" font-weight="700">直管（切り出し）</text>
+          <text x="280" y="212" text-anchor="middle" fill="var(--muted)" font-size="11">φ${fmt(r.dia, 0)} ｜ ${elbowSummary}（半透明＝使用継ぎ手・赤＝差込口）</text>
         `;
         return;
       }
@@ -4503,17 +4642,24 @@
           : "";
 
         svg.innerHTML = `
+          ${defs2d}
+          <rect x="${x1}" y="${cy - 13}" width="${x2 - x1}" height="26" fill="url(#d2MetalV)" stroke="#334155" stroke-width="1.35" />
+          <rect x="${x1}" y="${cy - 13}" width="${x2 - x1}" height="26" fill="url(#d2SpiralRib)" />
+          <line x1="${x1 + 4}" y1="${cy - 6}" x2="${x2 - 4}" y2="${cy - 6}" stroke="#ffffff" stroke-width="2.2" opacity="0.65" />
+          <line x1="${x1}" y1="${cy}" x2="${x2}" y2="${cy}" stroke="#0f172a" stroke-width="0.9" stroke-dasharray="8 3 2 3" opacity="0.45" />
           ${leftSvg}
           ${rightSvg}
-          <rect x="${x1}" y="${cy - 13}" width="${x2 - x1}" height="26" fill="var(--svg-duct)" fill-opacity="0.22" stroke="var(--svg-duct)" stroke-width="2.2" />
-          <line x1="${x1 + 4}" y1="${cy - 6}" x2="${x2 - 4}" y2="${cy - 6}" stroke="#ffffff" stroke-width="2" opacity="0.55" />
 
-          <line x1="${x1}" y1="74" x2="${x2}" y2="74" stroke="var(--accent)" stroke-width="1.5" />
-          <line x1="${x1}" y1="67" x2="${x1}" y2="81" stroke="var(--accent)" stroke-width="1.5" />
-          <line x1="${x2}" y1="67" x2="${x2}" y2="81" stroke="var(--accent)" stroke-width="1.5" />
-          <text x="280" y="60" text-anchor="middle" fill="${r.isNegative ? "var(--danger-text)" : "var(--accent)"}" font-size="14" font-weight="800">切り出し直管: ${fmt(r.cutLength, 0)} mm</text>
+          <line x1="${x1}" y1="74" x2="${x1}" y2="104" stroke="${dimStroke}" stroke-width="1" stroke-dasharray="3 2" opacity="0.65" />
+          <line x1="${x2}" y1="74" x2="${x2}" y2="104" stroke="${dimStroke}" stroke-width="1" stroke-dasharray="3 2" opacity="0.65" />
+          <line x1="${x1 + 4}" y1="78" x2="${x2 - 4}" y2="78" stroke="${dimStroke}" stroke-width="1.8" marker-start="${dimMarker}" marker-end="${dimMarker}" />
+          <g filter="url(#d2BadgeShadow)">
+            <rect x="184" y="47" width="192" height="25" rx="12.5" fill="var(--card)" stroke="${dimStroke}" stroke-width="1.4" />
+            <text x="280" y="63.5" text-anchor="middle" fill="${dimStroke}" font-size="13" font-weight="800">切り出し直管: ${fmt(r.cutLength, 0)} mm</text>
+          </g>
 
-          <text x="280" y="${cy + 4}" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">φ${fmt(r.dia, 0)} 直管</text>
+          <rect x="234" y="${cy - 10}" width="92" height="20" rx="10" fill="var(--card)" fill-opacity="0.9" stroke="var(--border)" stroke-width="0.9" />
+          <text x="280" y="${cy + 4}" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="800">φ${fmt(r.dia, 0)} 直管</text>
           ${leftTag}
           ${rightTag}
           <text x="280" y="214" text-anchor="middle" fill="var(--muted)" font-size="11.5">${r.applySqrt2 ? `${r.w > 0 ? "幅" : "高さ"} ${fmt(r.diagLen, 0)} mm × 1.41 ＝ ${fmt(r.targetLen, 0)} mm` : `直線長 ${fmt(r.targetLen, 0)} mm`} − 控え計 ${fmt(r.elbowDeduct, 0)} mm ｜ ${elbowSummary}</text>
@@ -4538,18 +4684,24 @@
         : "";
 
       svg.innerHTML = `
+        ${defs2d}
+        <rect x="${x1}" y="${cy - 13}" width="${x2 - x1}" height="26" fill="url(#d2MetalV)" stroke="#334155" stroke-width="1.35" />
+        <rect x="${x1}" y="${cy - 13}" width="${x2 - x1}" height="26" fill="url(#d2SpiralRib)" />
+        <line x1="${x1 + 4}" y1="${cy - 6}" x2="${x2 - 4}" y2="${cy - 6}" stroke="#ffffff" stroke-width="2.2" opacity="0.65" />
+        <line x1="${x1}" y1="${cy}" x2="${x2}" y2="${cy}" stroke="#0f172a" stroke-width="0.9" stroke-dasharray="8 3 2 3" opacity="0.45" />
         ${leftSvg}
         ${rightSvg}
 
-        <rect x="${x1}" y="${cy - 13}" width="${x2 - x1}" height="26" fill="var(--svg-duct)" fill-opacity="0.22" stroke="var(--svg-duct)" stroke-width="2.2" />
-        <line x1="${x1 + 4}" y1="${cy - 6}" x2="${x2 - 4}" y2="${cy - 6}" stroke="#ffffff" stroke-width="2" opacity="0.55" />
-        <text x="280" y="${cy + 4}" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">φ${fmt(r.dia, 0)} 直管</text>
+        <rect x="234" y="${cy - 10}" width="92" height="20" rx="10" fill="var(--card)" fill-opacity="0.9" stroke="var(--border)" stroke-width="0.9" />
+        <text x="280" y="${cy + 4}" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="800">φ${fmt(r.dia, 0)} 直管</text>
 
-        <line x1="${x1}" y1="88" x2="${x2}" y2="88" stroke="var(--accent)" stroke-width="1.5" />
-        <line x1="${x1}" y1="81" x2="${x1}" y2="95" stroke="var(--accent)" stroke-width="1.5" />
-        <line x1="${x2}" y1="81" x2="${x2}" y2="95" stroke="var(--accent)" stroke-width="1.5" />
-        <rect x="200" y="59" width="160" height="23" rx="11.5" fill="var(--card)" stroke="${r.isNegative ? "var(--danger-text)" : "var(--accent)"}" stroke-width="1.3" />
-        <text x="280" y="74.5" text-anchor="middle" fill="${r.isNegative ? "var(--danger-text)" : "var(--accent)"}" font-size="12" font-weight="800">切り出し ${fmt(r.cutLength, 0)} mm</text>
+        <line x1="${x1}" y1="84" x2="${x1}" y2="104" stroke="${dimStroke}" stroke-width="1" stroke-dasharray="3 2" opacity="0.65" />
+        <line x1="${x2}" y1="84" x2="${x2}" y2="104" stroke="${dimStroke}" stroke-width="1" stroke-dasharray="3 2" opacity="0.65" />
+        <line x1="${x1 + 4}" y1="88" x2="${x2 - 4}" y2="88" stroke="${dimStroke}" stroke-width="1.8" marker-start="${dimMarker}" marker-end="${dimMarker}" />
+        <g filter="url(#d2BadgeShadow)">
+          <rect x="194" y="57" width="172" height="24" rx="12" fill="var(--card)" stroke="${dimStroke}" stroke-width="1.4" />
+          <text x="280" y="73" text-anchor="middle" fill="${dimStroke}" font-size="12.5" font-weight="800">切り出し ${fmt(r.cutLength, 0)} mm</text>
+        </g>
 
         <line x1="95" y1="186" x2="465" y2="186" stroke="var(--svg-guide)" stroke-width="1.3" stroke-dasharray="4 3" />
         <circle cx="95" cy="186" r="3.5" fill="var(--accent)" />
@@ -4561,7 +4713,7 @@
         ${rightTag}
 
         <text x="16" y="22" text-anchor="start" fill="var(--text)" font-size="12" font-weight="800">${modeLabel}</text>
-        <text x="16" y="38" text-anchor="start" fill="var(--muted)" font-size="11">φ${fmt(r.dia, 0)} ｜ ${elbowSummary}（半透明＝使用継ぎ手）</text>
+        <text x="16" y="38" text-anchor="start" fill="var(--muted)" font-size="11">φ${fmt(r.dia, 0)} ｜ ${elbowSummary}（半透明＝使用継ぎ手・赤＝差込口）</text>
       `;
     }
 
@@ -4876,6 +5028,7 @@
 
     els.clearHistoryBtn.addEventListener("click", () => {
       if (historyItems.length === 0) return;
+      if (!window.confirm("保存されている計算履歴をすべて消去しますか？")) return;
       historyItems = [];
       renderHistory();
       saveState();
@@ -5002,6 +5155,10 @@
 
     function renderFittingDetail(diaInput) {
       if (!els.fittingDetailSvg) return;
+      if (typeof diaInput === "number" && Number.isFinite(diaInput) && diaInput > 0 && diaInput !== lastSyncedCalcDia) {
+        lastSyncedCalcDia = diaInput;
+        kurimotoD1 = nearestKurimotoSize(diaInput);
+      }
       const d = kurimotoD1;
       const d2 = Math.min(kurimotoD2, d);
       const isKurimoto = false;
@@ -5597,6 +5754,15 @@
     if (els.kmDia1IncBtn) els.kmDia1IncBtn.addEventListener("click", () => stepKurimotoSize("d1", 1));
     if (els.kmDia2DecBtn) els.kmDia2DecBtn.addEventListener("click", () => stepKurimotoSize("d2", -1));
     if (els.kmDia2IncBtn) els.kmDia2IncBtn.addEventListener("click", () => stepKurimotoSize("d2", 1));
+    if (els.applyKurimotoDiaBtn) {
+      els.applyKurimotoDiaBtn.addEventListener("click", () => {
+        const applied = snap25(kurimotoD1);
+        els.ductDia.value = String(applied);
+        lastSyncedCalcDia = applied;
+        calculate();
+        showToast(`ダクト径を φ${fmt(applied, 0)} mm に反映しました`);
+      });
+    }
 
     if (els.fittingSpecTable) {
       els.fittingSpecTable.addEventListener("click", (e) => {
