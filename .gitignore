@@ -1,0 +1,10 @@
+# OS 生成ファイル
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 一時・バックアップファイル
+*.tmp
+*.bak
+*.swp
+*~
